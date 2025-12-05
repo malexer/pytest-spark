@@ -1,6 +1,7 @@
 import pyspark
 import pyspark.sql
 import pytest
+from packaging.version import Version
 
 
 try:
@@ -14,8 +15,11 @@ else:
 @pytest.mark.skipif(SPARK1, reason="requires Spark 2.x")
 def test_spark_session_dataframe(spark_session):
     test_df = spark_session.createDataFrame([[1, 3], [2, 4]], "a: int, b: int")
-
-    assert type(test_df) == pyspark.sql.dataframe.DataFrame
+    if Version(pyspark.__version__) < Version("4"):
+        expected_dataframe_type = pyspark.sql.dataframe.DataFrame
+    else:
+        expected_dataframe_type = pyspark.sql.classic.dataframe.DataFrame
+    assert type(test_df) == expected_dataframe_type
     assert test_df.count() == 2
 
 
