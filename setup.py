@@ -42,6 +42,9 @@ setup(
     keywords=('pytest spark pyspark unittest test'),
 
     install_requires=['pytest', 'findspark'],
+    extras_require={
+        "pyspark": ["pyspark"],
+    },
     packages=['pytest_spark'],
     entry_points={
         'pytest11': [
